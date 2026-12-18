@@ -40,5 +40,8 @@ is less work, and it gets listed in the directory automatically.
 
 - `.nojekyll` skips Jekyll processing, so files are served exactly as committed.
 - Pages deploys from the default branch on every push; a build takes ~1 minute.
+- The training page's **Map** tab is a numbered floor plan of the gym. Stations
+  live in `STATIONS` and exercises point at them through `EX_LOC` (both in
+  `training/index.html`); each station's photo is `training/map/NN-name.jpg`.
 - The training page stores checked-off exercises in `localStorage`. It's
   per-device, and clears itself each day.

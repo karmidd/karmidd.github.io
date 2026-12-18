@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0d10">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex">
-<meta name="description" content="Gym schedule and diet targets">
+<meta name="description" content="Gym schedule, gym map and diet targets">
 <link rel="icon" href="/training/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/training/apple-touch-icon.png">
 <title>Training</title>
@@ -217,6 +217,74 @@ tfoot td{background:var(--panel2);color:var(--text);font-weight:650;border-top:1
 #track{height:2px;background:var(--line);border-radius:2px;margin-top:10px;overflow:hidden}
 #fill{height:100%;width:100%;background:var(--acc);transform-origin:left;transition:width .95s linear}
 
+/* ---------- location pill on exercise cards ---------- */
+button.pill.loc{
+  cursor:pointer;font-family:inherit;border-color:#2f3a45;color:var(--text);
+  background:transparent;transition:background .13s;
+}
+button.pill.loc:hover{background:#1f262e}
+button.pill.loc.miss{color:var(--warn);border-color:#4a3a1e}
+
+/* ---------- map ---------- */
+.mapwrap{display:grid;gap:18px;margin-top:18px}
+.mapcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:10px}
+svg.gmap{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.gmap .wall{fill:none;stroke:#3a4450;stroke-width:2}
+.gmap .zone{stroke:none}
+.gmap .zl{fill:#5f6874;font:700 8.5px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.gmap .zs{fill:#4a535e;font:500 8px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.gmap .pin{cursor:pointer}
+.gmap .pin circle{fill:#0b0d10;stroke:#3d4752;stroke-width:1.5;transition:fill .15s,stroke .15s}
+.gmap .pin text{fill:#6c7681;font:700 10px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.gmap .pin.on circle{fill:var(--acc);stroke:var(--acc)}
+.gmap .pin.on text{fill:#0b0d10}
+.gmap .pin.sel circle{stroke:#fff;stroke-width:2.6}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.chip{
+  appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--dim);
+  font:inherit;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:8px;cursor:pointer;
+}
+.chip[aria-pressed="true"]{background:var(--acc-dim);border-color:var(--acc);color:var(--text)}
+.route{font-size:12.5px;color:var(--dim);margin:10px 4px 2px;line-height:1.7}
+.route b{color:var(--text);font-weight:650}
+.route .n{
+  display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;border-radius:10px;
+  background:var(--acc);color:#0b0d10;font-size:11px;font-weight:700;cursor:pointer;
+}
+.route .n.q{background:transparent;color:var(--warn);border:1px solid #4a3a1e}
+.st{display:flex;gap:12px;padding:12px 14px;border-top:1px solid var(--line);align-items:flex-start;transition:background .4s}
+.st:first-child{border-top:0}
+.st.flash{background:#1d2a14}
+.st .num{
+  flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  font-weight:700;font-size:12.5px;border:1.5px solid #38424e;color:var(--dim);margin-top:1px;
+}
+.st.on .num{background:var(--acc);border-color:var(--acc);color:#0b0d10}
+.st .bd{flex:1;min-width:0}
+.st .nm{font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+.st .tag{font-size:11.5px;color:var(--dim2);margin-top:1px}
+.st .where{font-size:13px;color:var(--dim);margin-top:5px}
+.st .for{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.st .for span{font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:6px;background:#1f262e;color:var(--dim)}
+.st.on .for span.d{color:var(--text);background:#232c35}
+.st img{
+  flex:none;width:68px;height:90px;object-fit:cover;border-radius:9px;
+  border:1px solid var(--line);background:#11151a;cursor:zoom-in;
+}
+.missing{border-color:#4a3a1e}
+.missing .num{border-color:#4a3a1e;color:var(--warn)}
+#lb{
+  position:fixed;inset:0;z-index:40;background:rgba(5,6,8,.92);display:none;
+  align-items:center;justify-content:center;padding:20px;cursor:zoom-out;
+}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:12px}
+@media (min-width:980px){
+  .mapwrap{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
+  .mapcol{position:sticky;top:72px}
+  svg.gmap{max-height:calc(100vh - 230px)}
+}
+
 footer{margin:34px 0 10px;font-size:12px;color:var(--dim2);text-align:center}
 .hide{display:none}
 /* ---------- desktop layout ---------- */
@@ -247,6 +315,7 @@ footer{margin:34px 0 10px;font-size:12px;color:var(--dim2);text-align:center}
     <h1><span></span>Training</h1>
     <div class="seg" role="tablist">
       <button role="tab" id="tab-gym"  aria-selected="true"  onclick="view('gym')">Gym</button>
+      <button role="tab" id="tab-map"  aria-selected="false" onclick="view('map')">Map</button>
       <button role="tab" id="tab-diet" aria-selected="false" onclick="view('diet')">Diet</button>
     </div>
   </div>
@@ -256,6 +325,9 @@ footer{margin:34px 0 10px;font-size:12px;color:var(--dim2);text-align:center}
 
   <!-- ============ GYM ============ -->
   <section id="v-gym"></section>
+
+  <!-- ============ MAP ============ -->
+  <section id="v-map" class="hide"></section>
 
   <!-- ============ DIET ============ -->
   <section id="v-diet" class="hide">
@@ -340,6 +412,8 @@ footer{margin:34px 0 10px;font-size:12px;color:var(--dim2);text-align:center}
 </main>
 
 <!-- ============ REST TIMER ============ -->
+<div id="lb" onclick="this.classList.remove('on')"><img alt=""></div>
+
 <div id="bar" aria-live="polite">
   <div class="bar-in">
     <div id="tval">0:00</div>
@@ -409,6 +483,59 @@ const WARMUP = {
   ]
 };
 
+/* ------------------------------------------------------------------ gym map
+   Stations are numbered in walking order from the entrance. Layout is
+   rebuilt from a walkthrough video: right relative to each other, not to scale.
+   x/y are in the SVG's 400 × 600 box. */
+const STATIONS = [
+  {n:1,  name:'Treadmills', tag:'Precor · cardio rows', x:340, y:330, img:'01-treadmills',
+   where:'Rows of treadmills along the windows, to the right as you walk in.'},
+  {n:2,  name:'Bikes', tag:'Star Trac upright &amp; recumbent', x:345, y:545, img:'02-bikes',
+   where:'Front corner of the cardio area, past the rowers. Uprights for the warm-up and the Day B intervals.'},
+  {n:3,  name:'Ab crunch', tag:'Star Trac “Abdominal”', x:228, y:445, img:'03-ab-crunch',
+   where:'In the “Débutez ici” starter circuit beside the treadmills (floor arrows). A second one, the Nautilus with the chest pad and ankle rollers, is in the middle rows by the back extension.'},
+  {n:4,  name:'Lat pulldown', tag:'Inspiration “Lat Pull Down”', x:248, y:238, img:'04-lat-pulldown',
+   where:'Middle machine rows, under the stairs, next to the shoulder press. If it\'s taken, machine #5 in the “Débutez ici” circuit is another lat pulldown.'},
+  {n:5,  name:'Seated leg curl', tag:'Star Trac “Leg Curl”', x:214, y:372, img:'05-seated-leg-curl',
+   where:'At the foot of the stairs, side by side with the leg extension, by the brick pillar with the green bin. Backup: the Nautilus seated leg curl on the mirror wall.'},
+  {n:6,  name:'Leg extension', tag:'Star Trac “Leg Extension”', x:246, y:372, img:'06-leg-extension',
+   where:'Right next to #5. Another Inspiration leg extension is on the mirror wall.'},
+  {n:7,  name:'Lying leg curl', tag:'Star Trac Impact “Leg Curl” #2', x:268, y:162, img:'07-lying-leg-curl',
+   where:'Back corner where the mirror wall meets the plain white wall. Flat bench, face down.'},
+  {n:8,  name:'Chest press', tag:'Inspiration “Chest Press”', x:198, y:162, img:'08-chest-press',
+   where:'Mirror-wall row, next to the abduction / adduction machine.'},
+  {n:9,  name:'Pec fly / rear delt', tag:'Inspiration · one machine, two exercises', x:232, y:162, img:'09-pec-fly-rear-delt',
+   where:'Beside the chest press. Face the pad for pec deck; turn around and face the stack for reverse pec deck.'},
+  {n:10, name:'Row', tag:'Inspiration “Row” · chest pad', x:196, y:238, img:'10-row',
+   where:'Middle machine rows, one aisle in from the mirror wall.'},
+  {n:11, name:'Shoulder press', tag:'Nautilus “Shoulder Press”', x:184, y:302, img:'11-shoulder-press',
+   where:'Right by the drinks fridge. An Inspiration shoulder press is in the same row if this one is busy.'},
+  {n:12, name:'Seated cable row', tag:'Cybex low row', x:36, y:166, img:'12-cable-row',
+   where:'White Cybex cable stations on the black mats against the brick wall, beside the doorway to the wood-floor room.'},
+  {n:13, name:'Assisted dip', tag:'Star Trac “Chin / Dip Assist”', x:44, y:62, img:'13-assisted-dip',
+   where:'Wood-floor room (through the doorway by #12), along the wall. Kneel on the pad; more weight on the stack = more help.'},
+  {n:14, name:'Hack squat', tag:'Star Trac · plate-loaded', x:110, y:62, img:'14-hack-squat',
+   where:'Wood-floor room, next to the plate tree. Plate-loaded: you load the horns yourself.'},
+  {n:15, name:'Cable tower', tag:'Precor · ropes on the rack', x:42, y:262, img:'15-cable-tower',
+   where:'White Precor cable towers on the black mats in the free-weight area. Rope handles hang on the attachment rack at the brick pillar by the orange staff doors.'},
+  {n:16, name:'Calf raise', tag:'Star Trac “Tilt Seat Calf” · plate-loaded', x:124, y:330, img:'16-calf-raise',
+   where:'Free-weight area, between the T-bar row and the leg press. It\'s a seated calf raise: pad on the thighs, balls of the feet on the plate.'},
+  {n:17, name:'Leg press', tag:'Hammer Strength Linear · plate-loaded', x:124, y:398, img:'17-leg-press',
+   where:'Free-weight area, on the edge facing the machine rows. Plate-loaded; the empty sled already weighs 53 kg (118 lb).'}
+];
+
+/* Which station each exercise is on. null = not found in the video yet. */
+const EX_LOC = {
+  'Treadmill incline walk':1,
+  'Leg Press':17, 'Chest Press Machine':8, 'Seated Row Machine':10, 'Pec Deck':9,
+  'Lateral Raise Machine':null, 'Calf Raise Machine':16, 'Rope Triceps Pushdown':15,
+  'Cable Rope Hammer Curl':15, 'Lat Pulldown':4, 'Incline Chest Press Machine':null,
+  'Seated Leg Curl':5, 'Leg Extension':6, 'Reverse Pec Deck':9, 'Hack Squat Machine':14,
+  'Shoulder Press Machine':11, 'Assisted Dip Machine':13, 'Seated Cable Row':12,
+  'Lying Leg Curl':7, 'Ab Crunch Machine':3, 'Captain\'s Chair Leg Raise':null
+};
+const FIN_LOC = {A:[1,2], B:[2], C:[1,2]};    // the end-of-session cardio
+
 /* Mon / Wed / Sat — 48h between sessions. 0 = Sunday. */
 const SCHEDULE = {1:'A', 3:'B', 6:'C'};
 const WALK = [4, 0];                        // optional walk: Thu, Sun
@@ -476,6 +603,7 @@ function exRow(it, id){
       <div class="ex-meta">
         <span class="pill reps">${it.s}</span>
         ${it.r ? `<button class="pill rest" onclick="startTimer(${it.r},'${it.n.replace(/'/g,"\\'")}')">⏱ ${fmt(it.r)} between sets</button>` : ''}
+        ${locPill(it.n)}
         ${it.m ? `<span class="pill mus">${it.m}</span>` : ''}
         <a class="pill how" target="_blank" rel="noopener"
            href="https://www.youtube.com/results?search_query=${encodeURIComponent('how to ' + it.n)}">&#9654; how</a>
@@ -561,11 +689,199 @@ function toggle(id){
 }
 
 function view(v){
-  document.getElementById('v-gym').classList.toggle('hide', v !== 'gym');
-  document.getElementById('v-diet').classList.toggle('hide', v !== 'diet');
-  document.getElementById('tab-gym').setAttribute('aria-selected', v === 'gym');
-  document.getElementById('tab-diet').setAttribute('aria-selected', v === 'diet');
+  ['gym','map','diet'].forEach(k => {
+    document.getElementById('v-' + k).classList.toggle('hide', v !== k);
+    document.getElementById('tab-' + k).setAttribute('aria-selected', v === k);
+  });
+  if(v === 'map') renderMap();
   window.scrollTo(0,0);
+}
+
+/* ------------------------------------------------------------------ map */
+let mapDay = null;          // 'A' | 'B' | 'C' | 'all'; null = follow the Gym tab
+let selSt = null;
+
+function locPill(name){
+  if(!(name in EX_LOC)) return '';
+  const n = EX_LOC[name];
+  return n === null
+    ? `<button class="pill loc miss" onclick="goMap(null)">&#128205; not found yet</button>`
+    : `<button class="pill loc" onclick="goMap(${n})">&#128205; ${n}</button>`;
+}
+
+/* stations a day uses, in the order the day does them (warm-up first, cardio last) */
+function dayRoute(k){
+  const seq = [];
+  const add = n => { if(n !== null && n !== undefined && !seq.includes(n)) seq.push(n); };
+  add(EX_LOC['Treadmill incline walk']);
+  PLAN[k].items.forEach(it => add(EX_LOC[it.n]));
+  FIN_LOC[k].forEach(add);
+  return seq;
+}
+function dayMissing(k){
+  return PLAN[k].items.filter(it => EX_LOC[it.n] === null).map(it => it.n);
+}
+function usesOf(n){
+  const out = [];
+  if(EX_LOC['Treadmill incline walk'] === n) out.push({ex:'Warm-up walk', d:'ABC'});
+  Object.keys(PLAN).forEach(k => {
+    PLAN[k].items.forEach(it => {
+      if(EX_LOC[it.n] !== n) return;
+      const f = out.find(o => o.ex === it.n);
+      if(f){ if(!f.d.includes(k)) f.d += k; } else out.push({ex:it.n, d:k});
+    });
+  });
+  const fin = Object.keys(FIN_LOC).filter(k => FIN_LOC[k].includes(n)).join('');
+  if(fin) out.push({ex:'End cardio', d:fin});
+  return out;
+}
+
+function mapSvg(active){
+  const T = (x,y,s,c='zl') => `<text class="${c}" x="${x}" y="${y}">${s}</text>`;
+  const pins = STATIONS.map(s => {
+    const cls = 'pin' + (active.includes(s.n) ? ' on' : '') + (selSt === s.n ? ' sel' : '');
+    return `<g class="${cls}" onclick="pickStation(${s.n})" role="button" aria-label="${s.n} ${s.name}">
+      <circle cx="${s.x}" cy="${s.y}" r="11"/><text x="${s.x}" y="${s.y + .5}">${s.n}</text></g>`;
+  }).join('');
+  return `<svg class="gmap" viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+    <!-- side rooms -->
+    <rect class="zone" x="10" y="10" width="196" height="120" fill="#1c1912"/>
+    <rect class="zone" x="212" y="10" width="86" height="120" fill="#16191d"/>
+    <rect class="zone" x="304" y="10" width="86" height="120" fill="#16191d"/>
+    <rect class="wall" x="10" y="10" width="196" height="120"/>
+    <rect class="wall" x="212" y="10" width="86" height="120"/>
+    <rect class="wall" x="304" y="10" width="86" height="120"/>
+    ${T(18,26,'Wood-floor room')}${T(18,38,'dumbbells · benches · hip thrust','zs')}
+    ${T(220,26,'Cycling')}${T(220,38,'studio','zs')}
+    ${T(312,26,'Stretch')}${T(312,38,'mats · Total Gym','zs')}
+    <!-- main hall -->
+    <rect class="zone" x="10" y="140" width="140" height="330" fill="#101317"/>
+    <rect class="zone" x="290" y="140" width="100" height="440" fill="#14181c"/>
+    <rect class="wall" x="10" y="140" width="380" height="450"/>
+    <!-- doorway to the wood room -->
+    <rect x="62" y="128" width="30" height="14" fill="#0b0d10"/>
+    ${T(64,152,'door','zs')}
+    <!-- brick wall by the Cybex cables -->
+    <line x1="10" y1="141" x2="10" y2="215" stroke="#8a4a36" stroke-width="4"/>
+    <!-- mirror wall -->
+    <line x1="160" y1="142" x2="282" y2="142" stroke="#5b7f93" stroke-width="3"/>
+    ${T(160,186,'mirror wall','zs')}
+    <!-- stairs to the mezzanine -->
+    <g opacity=".9">
+      <polygon points="208,282 228,272 290,330 270,340" fill="#1b2026" stroke="#3a4450" stroke-width="1.2"/>
+      ${[0,1,2,3,4,5,6].map(i => `<line x1="${214+i*8.5}" y1="${279+i*8}" x2="${234+i*8.5}" y2="${269+i*8}" stroke="#3a4450" stroke-width="1"/>`).join('')}
+    </g>
+    ${T(226,264,'stairs','zs')}
+    <!-- drinks fridge -->
+    <rect x="152" y="292" width="10" height="22" rx="2" fill="#7a2a2a"/>
+    ${T(150,328,'drinks','zs')}
+    <!-- brick pillar near the leg machines -->
+    <rect x="270" y="380" width="10" height="10" fill="#8a4a36"/>
+    <!-- zone labels -->
+    ${T(18,240,'Free weights')}
+    ${T(18,300,'ropes on rack ↓','zs')}
+    ${T(18,350,'dumbbells','zs')}${T(18,362,'benches · racks','zs')}${T(18,374,'smith · preacher','zs')}
+    ${T(78,420,'T-bar row','zs')}
+    ${T(164,214,'Machine rows')}
+    ${T(296,160,'Ellipticals')}
+    ${T(296,212,'Treadmills')}
+    ${T(296,232,'+ rowers','zs')}
+    ${T(296,500,'Bikes')}
+    ${T(196,418,'“Débutez ici”')}
+    ${T(196,428,'starter circuit','zs')}
+    <!-- entrance + reception -->
+    <rect class="zone" x="18" y="510" width="120" height="68" fill="#16191d" rx="4"/>
+    ${T(30,548,'Reception')}
+    <path d="M214 600 L214 576 M206 584 L214 576 L222 584" stroke="#a8e05f" stroke-width="2" fill="none"/>
+    ${T(226,594,'Entrance')}
+    ${pins}
+  </svg>`;
+}
+
+function renderMap(){
+  const k = mapDay || day;
+  const active = k === 'all' ? STATIONS.map(s => s.n) : dayRoute(k);
+
+  const chips = ['A','B','C','all'].map(c =>
+    `<button class="chip" aria-pressed="${c===k}" onclick="mapDay='${c}';renderMap()">${c==='all' ? 'All' : 'Day ' + c}</button>`
+  ).join('');
+
+  let route = '';
+  if(k !== 'all'){
+    const miss = dayMissing(k);
+    route = `<p class="route"><b>${PLAN[k].name} route:</b> `
+      + dayRoute(k).map(n => `<span class="n" onclick="pickStation(${n})">${n}</span>`).join(' &rarr; ')
+      + (miss.length ? ` &nbsp;+ <span class="n q" onclick="goMap(null)">?</span> ${miss.join(', ')}` : '')
+      + `</p>`;
+  }
+
+  const rows = STATIONS.map(s => {
+    const uses = usesOf(s.n).map(u =>
+      `<span class="${k==='all' || u.d.includes(k) ? 'd' : ''}">${u.ex} · ${u.d.split('').join(' ')}</span>`).join('');
+    return `<div class="st${active.includes(s.n) ? ' on' : ''}" id="st-${s.n}">
+      <div class="num">${s.n}</div>
+      <div class="bd">
+        <div class="nm">${s.name}</div>
+        <div class="tag">${s.tag}</div>
+        <div class="where">${s.where}</div>
+        <div class="for">${uses}</div>
+      </div>
+      <img src="/training/map/${s.img}.jpg" alt="${s.name}" loading="lazy" onclick="zoom(this.src)">
+    </div>`;
+  }).join('');
+
+  const missing = Object.keys(EX_LOC).filter(e => EX_LOC[e] === null).map(e => {
+    const days = Object.keys(PLAN).filter(d => PLAN[d].items.some(it => it.n === e)).join(' ');
+    return `<div class="st"><div class="num">?</div><div class="bd">
+      <div class="nm">${e}</div><div class="tag">Day ${days}</div></div></div>`;
+  }).join('');
+
+  document.getElementById('v-map').innerHTML = `<div class="mapwrap">
+    <div class="mapcol">
+      <div class="chips">${chips}</div>
+      <div class="mapcard">${mapSvg(active)}</div>
+      ${route}
+      <p class="note">Not to scale. Rebuilt from your walkthrough video, so where things sit relative to each other is right, but distances aren't. Every machine has its name printed on the weight stack; match it to the photo.</p>
+    </div>
+    <div>
+      <div class="sec" style="margin-top:0">
+        <div class="sec-h">Stations <em>tap a pin or a photo</em></div>
+        <div class="card">${rows}</div>
+      </div>
+      <div class="sec" id="st-missing">
+        <div class="sec-h">Not found in the video <em>exercise unchanged for now</em></div>
+        <div class="card missing">${missing}</div>
+        <p class="note">The video never goes up the stairs, so these may be on the mezzanine. Check there before swapping anything.</p>
+      </div>
+    </div>
+  </div>`;
+}
+
+function pickStation(n){
+  selSt = n;
+  renderMap();
+  const el = document.getElementById('st-' + n);
+  if(!el) return;
+  el.scrollIntoView({behavior:'smooth', block:'center'});
+  el.classList.add('flash');
+  setTimeout(() => el.classList.remove('flash'), 1100);
+}
+
+function goMap(n){
+  mapDay = null;
+  view('map');
+  if(n === null){
+    const el = document.getElementById('st-missing');
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  } else {
+    pickStation(n);
+  }
+}
+
+function zoom(src){
+  const lb = document.getElementById('lb');
+  lb.querySelector('img').src = src;
+  lb.classList.add('on');
 }
 
 /* ------------------------------------------------------------------ timer */
